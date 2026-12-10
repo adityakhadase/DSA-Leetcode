@@ -1,0 +1,35 @@
+
+class Solution {
+    public boolean isValid(String s) {
+
+        Deque<Character> stack = new ArrayDeque<>();
+
+        for (char ch : s.toCharArray()) {
+
+            if (ch == '(' || ch == '[' || ch == '{') {
+                stack.push(ch);
+            }
+
+            else if (!stack.isEmpty() &&
+                    ch == ')' && stack.peek() == '(') {
+                stack.pop();
+            }
+
+            else if (!stack.isEmpty() &&
+                    ch == ']' && stack.peek() == '[') {
+                stack.pop();
+            }
+
+            else if (!stack.isEmpty() &&
+                    ch == '}' && stack.peek() == '{') {
+                stack.pop();
+            }
+
+            else {
+                return false;
+            }
+        }
+
+        return stack.isEmpty();
+    }
+}
